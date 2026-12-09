@@ -12,10 +12,11 @@ const formElement = document.querySelector(".to-do__form");
 const inputElement = document.querySelector(".to-do__input");
 
 function loadTasks() {
-	const saved = localStorage.getItem('tasks');
-	if (saved) {
-		return JSON.parse(saved);
-	} else {
+	try {
+		const saved = JSON.parse(localStorage.getItem('tasks'));
+		return Array.isArray(saved) ? saved : items;
+	} catch {
+		localStorage.clear();
 		return items;
 	}
 }
@@ -30,24 +31,30 @@ function createItem(item) {
 	textElement.textContent = item;
 	deleteButton.addEventListener('click', () => {
 		clone.remove();
-		const items = getTasksFromDOM();
-		saveTasks(items);
+		saveTasks(getTasksFromDOM());
 	});
 	duplicateButton.addEventListener('click', () => {
 		const itemName = textElement.textContent;
 		const newItem = createItem(itemName);
 		listElement.prepend(newItem);
-		const items = getTasksFromDOM();
-		saveTasks(items);
+		saveTasks(getTasksFromDOM());
 	});
 	editButton.addEventListener('click', () => {
 		textElement.setAttribute('contenteditable', 'true');
 		textElement.focus();
 	});
+	textElement.addEventListener('keydown', (evt) => {
+		if (evt.key === 'Enter') {
+			evt.preventDefault();
+			textElement.blur();
+		}
+	});
 	textElement.addEventListener('blur', () => {
 		textElement.setAttribute('contenteditable', 'false');
-		const items = getTasksFromDOM();
-		saveTasks(items);
+		if (textElement.textContent.trim() === '') {
+			clone.remove();
+		}
+		saveTasks(getTasksFromDOM());
 	})
 	return clone;
 }
@@ -66,16 +73,21 @@ function saveTasks(tasks) {
 }
 
 items = loadTasks();
-items.forEach(item => {
+items = items.filter(item => typeof item === 'string' && item.trim() !== '');
+
+items.forEach((item, str) => {
 	const taskElement = createItem(item);
 	listElement.append(taskElement);
 });
+saveTasks(items);
 
 formElement.addEventListener('submit', evt => {
 	evt.preventDefault();
-	const text = inputElement.value;
+	const text = inputElement.value.trim();
+	if (text === '') {
+		return;
+	}
 	listElement.prepend(createItem(text));
+	saveTasks(getTasksFromDOM());
 	inputElement.value = '';
-	items = getTasksFromDOM();
-	saveTasks(items);
 })
