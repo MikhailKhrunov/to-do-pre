@@ -75,7 +75,7 @@ function saveTasks(tasks) {
 items = loadTasks();
 items = items.filter(item => typeof item === 'string' && item.trim() !== '');
 
-items.forEach((item, str) => {
+items.forEach(item => {
 	const taskElement = createItem(item);
 	listElement.append(taskElement);
 });
