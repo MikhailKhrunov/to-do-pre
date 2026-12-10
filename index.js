@@ -40,6 +40,7 @@ function createItem(item) {
 		saveTasks(getTasksFromDOM());
 	});
 	editButton.addEventListener('click', () => {
+		backToDef = textElement.textContent;
 		textElement.setAttribute('contenteditable', 'true');
 		textElement.focus();
 	});
@@ -52,7 +53,9 @@ function createItem(item) {
 	textElement.addEventListener('blur', () => {
 		textElement.setAttribute('contenteditable', 'false');
 		if (textElement.textContent.trim() === '') {
-			clone.remove();
+			textElement.textContent = backToDef;
+		} else {
+			textElement.textContent = textElement.textContent.trim();
 		}
 		saveTasks(getTasksFromDOM());
 	})
