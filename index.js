@@ -1,4 +1,4 @@
-let items = [
+const items = [
 	"Сделать проектную работу",
 	"Полить цветы",
 	"Пройти туториал по Реакту",
@@ -72,14 +72,14 @@ function saveTasks(tasks) {
 	localStorage.setItem('tasks', JSON.stringify(tasks));
 }
 
-items = loadTasks();
-items = items.filter(item => typeof item === 'string' && item.trim() !== '');
+prevItems = loadTasks();
+prevItems = prevItems.filter(item => typeof item === 'string' && item.trim() !== '');
 
-items.forEach(item => {
+prevItems.forEach(item => {
 	const taskElement = createItem(item);
 	listElement.append(taskElement);
 });
-saveTasks(items);
+// saveTasks(items);
 
 formElement.addEventListener('submit', evt => {
 	evt.preventDefault();
