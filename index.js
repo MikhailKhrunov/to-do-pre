@@ -75,7 +75,7 @@ function saveTasks(tasks) {
 	localStorage.setItem('tasks', JSON.stringify(tasks));
 }
 
-const prevItems = loadTasks();
+let prevItems = loadTasks();
 prevItems = prevItems.filter(item => typeof item === 'string' && item.trim() !== '');
 
 prevItems.forEach(item => {
