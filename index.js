@@ -40,7 +40,7 @@ function createItem(item) {
 		saveTasks(getTasksFromDOM());
 	});
 	editButton.addEventListener('click', () => {
-		backToDef = textElement.textContent;
+		const backToDef = textElement.textContent;
 		textElement.setAttribute('contenteditable', 'true');
 		textElement.focus();
 	});
@@ -75,7 +75,7 @@ function saveTasks(tasks) {
 	localStorage.setItem('tasks', JSON.stringify(tasks));
 }
 
-prevItems = loadTasks();
+const prevItems = loadTasks();
 prevItems = prevItems.filter(item => typeof item === 'string' && item.trim() !== '');
 
 prevItems.forEach(item => {
